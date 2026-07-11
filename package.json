@@ -4,13 +4,17 @@
   "private": true,
   "description": "An interactive calculator estimating what AI regulation actually costs a fintech or insurtech, by size and use case. EU AI Act + Colorado SB 26-189. Open source, cited, client-side only.",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/HerdingAI/ai-compliance-cost-lens-applicatio.git"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
-    "test": "tsx scripts/smoke.ts"
+    "test": "node --require tsx/cjs scripts/smoke.ts"
   },
   "dependencies": {
     "next": "^14.2.5",

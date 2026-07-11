@@ -44,7 +44,8 @@ const mk = (over: Partial<Inputs>): Inputs => ({
 });
 
 // ---- 1. assessSize ----
-check("assessSize: zeros default to large", assessSize(0, 1_000_000).size === "large");
+check("assessSize: 0 staff is micro (< 10)", assessSize(0, 1_000_000).size === "micro");
+check("assessSize: both missing defaults to large", assessSize(0, 0).size === "large");
 check("assessSize: 9 staff is micro (< 10)", assessSize(9, 1_000_000).size === "micro");
 check("assessSize: 10 staff is SME (not micro)", assessSize(10, 1_000_000).size === "sme");
 check("assessSize: 250 staff + 50M turnover is SME", assessSize(250, SME_TURNOVER_CEILING_EUR).size === "sme");
@@ -145,8 +146,14 @@ check("assessSize: 50M+1 turnover is large", assessSize(100, SME_TURNOVER_CEILIN
 // ---- 3. EU exposure gating ----
 check("No EU exposure => penalty is null",
   calculate(mk({ hasEUExposure: false })).penalty === null);
-check("With EU exposure => penalty present",
-  calculate(mk({ hasEUExposure: true })).penalty !== null);
+check("With EU exposure => penalty present", calculate(mk({ hasEUExposure: true })).penalty !== null);
+
+// ---- Input sanitization ----
+check("Negative turnover is clamped to 0", calculate(mk({ annualTurnoverEUR: -1_000_000 })).penalty!.maxEUR === 0);
+check("Negative headcount is clamped to 0 (treated as micro)", calculate(mk({ headcount: -5 })).size.size === "micro");
+check("Decimal headcount is truncated", calculate(mk({ headcount: 9.9 })).size.size === "micro");
+check("NaN turnover is clamped to 0", calculate(mk({ annualTurnoverEUR: NaN })).penalty!.maxEUR === 0);
+
 
 // ---- 4. Cost side ----
 {

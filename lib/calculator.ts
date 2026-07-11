@@ -141,12 +141,12 @@ export function assessSize(
   headcount: number,
   turnoverEUR: number,
 ): CompanySizeAssessment {
-  if (headcount <= 0 || turnoverEUR <= 0) {
+  if (headcount <= 0 && turnoverEUR <= 0) {
     return {
       size: "large",
       controlsPenaltyRule: true,
       rationale:
-        "Headcount or turnover not provided — defaulting to the large-entity rule. Provide both to see the SME selection rule.",
+        "Both headcount and turnover missing — defaulting to the large-entity rule. Provide both to see the SME selection rule.",
     };
   }
   if (headcount < MICRO_HEADCOUNT_CEILING) {
@@ -213,7 +213,12 @@ export function recommendTier(_useCase: UseCaseBand): PenaltyTier {
 }
 
 export function calculate(inputs: Inputs): Estimate {
-  const size = assessSize(inputs.headcount, inputs.annualTurnoverEUR);
+  // Guard against nonsensical or negative inputs at the model boundary.
+  const annualTurnoverEUR = Math.max(0, Number(inputs.annualTurnoverEUR) || 0);
+  const headcount = Math.max(0, Math.trunc(Number(inputs.headcount) || 0));
+  const sanitized = { ...inputs, annualTurnoverEUR, headcount };
+
+  const size = assessSize(sanitized.headcount, sanitized.annualTurnoverEUR);
 
   // ---- Penalty side (only meaningful with EU exposure) ----
   let penalty: PenaltyEstimate | null = null;
@@ -222,8 +227,8 @@ export function calculate(inputs: Inputs): Estimate {
 
     // Large undertaking = MAX(cap, pct). SME = MIN(cap, pct). This is
     // THE Article 99(6) detail — the PRD's "non-obvious" point.
-    const large = computePenaltyEUR(inputs.penaltyTier, inputs.annualTurnoverEUR, "max");
-    const sme = computePenaltyEUR(inputs.penaltyTier, inputs.annualTurnoverEUR, "min");
+    const large = computePenaltyEUR(sanitized.penaltyTier, sanitized.annualTurnoverEUR, "max");
+    const sme = computePenaltyEUR(sanitized.penaltyTier, sanitized.annualTurnoverEUR, "min");
 
     // The selection rule pins the fine to a single value (MAX or MIN).
     // We then layer the SME/micro 50%/75% reduction ON TOP of that.
@@ -291,8 +296,8 @@ export function calculate(inputs: Inputs): Estimate {
   // call it out as a planning reference, not a calculation).
   const macro: MacroEstimate = {
     overheadPct: MACRO_OVERHEAD_PCT,
-    impliedAnnualOverheadLowEUR: inputs.annualTurnoverEUR * 0.01 * MACRO_OVERHEAD_PCT,
-    impliedAnnualOverheadHighEUR: inputs.annualTurnoverEUR * 0.05 * MACRO_OVERHEAD_PCT,
+    impliedAnnualOverheadLowEUR: sanitized.annualTurnoverEUR * 0.01 * MACRO_OVERHEAD_PCT,
+    impliedAnnualOverheadHighEUR: sanitized.annualTurnoverEUR * 0.05 * MACRO_OVERHEAD_PCT,
   };
 
   // ---- Colorado side ----

@@ -19,7 +19,7 @@ The PRD suggested shadcn/ui as a fast starting point. We deliberately
 shipped without it for v1: the visual surface is small (one form, a
 handful of cards, an inline citation chip) and adding shadcn's component
 graph, Radix dependencies, and Tailwind config would have been more
-weight than the UI needed. The design system is ~250 lines of plain CSS
+weight than the UI needed. The design system is ~510 lines of plain CSS
 in `app/globals.css`. If a future iteration needs a date picker, a
 slider, or a combobox, that's the right moment to introduce shadcn.
 

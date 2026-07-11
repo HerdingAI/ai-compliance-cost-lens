@@ -31,7 +31,7 @@ export default function Home() {
           source. If a number can't be traced, it's cut, not approximated — the
           PRD's kill criterion. <a href="/sources">Sources</a> ·{" "}
           <a href="/methodology">Methodology</a> ·{" "}
-          <a href="https://github.com/carlosrivero/ai-compliance-cost-lens">
+          <a href="https://github.com/HerdingAI/ai-compliance-cost-lens-applicatio">
             GitHub
           </a>
         </p>

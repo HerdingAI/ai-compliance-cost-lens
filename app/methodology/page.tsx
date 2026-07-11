@@ -50,7 +50,7 @@ export default function MethodologyPage() {
           Article 99(6) is the genuinely non-obvious detail: for SMEs including
           startups, the fine is the <strong>lower</strong> of the fixed cap and
           the percentage of turnover. For large undertakings, the fine is the
-          <strong> higher</strong> of the two. This is the opposite rule and it
+          <strong>higher</strong> of the two. This is the opposite rule and it
           changes the answer materially, so the calculator shows both binding
           candidates side-by-side.
         </p>

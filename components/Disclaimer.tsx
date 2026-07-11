@@ -13,7 +13,7 @@ export function Disclaimer() {
       text itself, with inline citations. <strong>Do not</strong> use this tool as a
       substitute for qualified counsel or a quote from a compliance vendor.
       Figures current as of <time dateTime={FIGURES_REVIEWED}>{FIGURES_REVIEWED}</time>
-      {" "}— see the <a href="/sources">source list</a> for retried dates and the
+      {" "}— see the <a href="/sources">source list</a> for retrieved dates and the
       full bibliography.
     </aside>
   );
