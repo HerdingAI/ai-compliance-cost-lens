@@ -1,0 +1,32 @@
+{
+  "name": "ai-compliance-cost-lens",
+  "version": "0.1.0",
+  "private": true,
+  "description": "An interactive calculator estimating what AI regulation actually costs a fintech or insurtech, by size and use case. EU AI Act + Colorado SB 26-189. Open source, cited, client-side only.",
+  "license": "MIT",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx scripts/smoke.ts"
+  },
+  "dependencies": {
+    "next": "^14.2.5",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "@types/react": "^18.3.3",
+    "@types/react-dom": "^18.3.0",
+    "eslint": "^8.57.0",
+    "eslint-config-next": "^14.2.5",
+    "tsx": "^4.23.0",
+    "typescript": "^5.5.3"
+  },
+  "engines": {
+    "node": ">=18.17"
+  }
+}
